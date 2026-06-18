@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sinergia Logística</title>
+
+    <!-- Preconnect primero para que el browser abra conexiones antes de pedir los recursos -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+    <!-- Inter: la fuente que realmente usa el sitio -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="{% static 'css/site.css' %}" />
+    {% block head %}{% endblock %}
+  </head>
+  <body class="bg-light">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: #0f5132">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'home' %}">Sinergia</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">☰</button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'servicios' %}">Servicios</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'quienes' %}">Quiénes somos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'contacto' %}">Contacto</a>
+            </li>
+            {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'panel' %}">Mi panel</a>
+            </li>
+            <li class="nav-item ms-2">
+              <form method="post" action="{% url 'logout' %}" class="d-inline">
+                {% csrf_token %}
+                <button class="btn btn-light text-success">Salir</button>
+              </form>
+            </li>
+            {% else %}
+            <li class="nav-item ms-2">
+              <a class="btn btn-light text-success" href="{% url 'login' %}">Clientes</a>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <!-- FOOTER -->
+    <footer class="mt-5 pt-4 pb-4" style="background: #0f5132; color: #fff">
+      <div class="container">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <h6 class="fw-bold">Sinergia Logística</h6>
+            <p>Plataforma de gestión de pedidos para empresas de transporte, almacenamiento y distribución.</p>
+            <p>CUIT: 30-71234567-9<br>Av. del Libertador 1234, Vicente López, Buenos Aires</p>
+          </div>
+          <div class="col-md-4">
+            <h6 class="fw-bold">Enlaces</h6>
+            <ul class="list-unstyled">
+              <li><a class="link-light" href="{% url 'servicios' %}">Servicios</a></li>
+              <li><a class="link-light" href="{% url 'quienes' %}">Quiénes somos</a></li>
+              <li><a class="link-light" href="{% url 'contacto' %}">Contacto</a></li>
+              <li><a class="link-light" href="#">Trabajá con nosotros</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h6 class="fw-bold">Seguinos</h6>
+            <p>
+              <a class="link-light me-3" href="#">LinkedIn</a>
+              <a class="link-light me-3" href="#">Instagram</a>
+              <a class="link-light" href="https://wa.me/5491100000000">WhatsApp</a>
+            </p>
+            <!-- loading="lazy" para que el mapa no bloquee la carga de la página -->
+            <iframe
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-58.485%2C-34.526%2C-58.466%2C-34.508&layer=mapnik"
+              width="100%" height="120" style="border:0" loading="lazy"
+              title="Ubicación Sinergia Logística">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Botón WhatsApp flotante -->
+    <a href="https://wa.me/5491100000000"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="wa-float"
+       aria-label="Contactar por WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="28" height="28" fill="white">
+        <path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.472 2.027 7.774L0 32l8.437-2.01A15.93 15.93 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 01-6.773-1.853l-.486-.288-5.01 1.194 1.243-4.878-.317-.5A13.267 13.267 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.878c-.398-.199-2.354-1.162-2.72-1.295-.364-.133-.63-.199-.895.2-.265.398-1.028 1.295-1.26 1.561-.232.266-.464.3-.862.1-.398-.2-1.681-.619-3.202-1.977-1.184-1.056-1.983-2.36-2.215-2.758-.232-.398-.025-.614.174-.812.18-.179.398-.465.597-.697.2-.233.266-.4.4-.665.132-.266.066-.499-.034-.698-.1-.2-.895-2.157-1.227-2.953-.323-.775-.65-.67-.895-.682l-.762-.013c-.266 0-.697.1-1.062.499-.364.398-1.393 1.362-1.393 3.32 0 1.957 1.427 3.847 1.625 4.113.2.265 2.808 4.286 6.802 6.014.951.41 1.693.655 2.272.839.954.303 1.824.26 2.511.158.766-.115 2.354-.963 2.686-1.893.332-.93.332-1.727.232-1.893-.1-.166-.364-.266-.763-.465z"/>
+      </svg>
+    </a>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

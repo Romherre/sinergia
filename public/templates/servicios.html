@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<header class="hero hero-min d-flex align-items-center" style="background-image:linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.35)), url('{% static "img/serv_transporte.jpg" %}');">
+  <div class="container py-5">
+    <h1 class="display-6 fw-bold">La plataforma que tu operación logística necesita</h1>
+    <p class="lead">Centralizá pedidos, métricas y reportes en un solo lugar, implementable en cualquier empresa de transporte, almacenamiento o distribución.</p>
+  </div>
+</header>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 align-items-center mb-4" id="panel">
+      <div class="col-lg-6">
+        <img src="{% static 'img/serv_digital.jpg' %}" alt="Panel de pedidos" class="img-fluid rounded shadow-sm">
+      </div>
+      <div class="col-lg-6">
+        <h2 class="h4 brand-text">Panel de pedidos en tiempo real</h2>
+        <p>Tu equipo y cada cliente ven el estado real de los pedidos al instante, sin esperar a que alguien actualice una planilla.</p>
+        <ul>
+          <li>KPIs de pedidos, montos y entregas actualizados en vivo</li>
+          <li>Alerta automática cuando un pedido vence sin entregarse</li>
+          <li>Filtros dinámicos por estado y por mes</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row g-4 align-items-center mb-4" id="portal-clientes">
+      <div class="col-lg-6 order-lg-2">
+        <img src="{% static 'img/serv_transporte.jpg' %}" alt="Portal de clientes" class="img-fluid rounded shadow-sm">
+      </div>
+      <div class="col-lg-6 order-lg-1">
+        <h2 class="h4 brand-text">Portal de autogestión para tus clientes</h2>
+        <p>Cada cliente accede con su propio login y consulta únicamente sus pedidos, sin depender de un llamado o un WhatsApp a tu equipo.</p>
+        <ul>
+          <li>Acceso por rol: administradores ven todo, clientes solo lo suyo</li>
+          <li>Menos consultas repetidas, más tiempo para operar</li>
+          <li>Pensado para operaciones B2B y e-commerce</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row g-4 align-items-center mb-4" id="reportes">
+      <div class="col-lg-6">
+        <img src="{% static 'img/serv_almacen.webp' %}" alt="Reportes y analítica" class="img-fluid rounded shadow-sm">
+      </div>
+      <div class="col-lg-6">
+        <h2 class="h4 brand-text">Reportes y analítica</h2>
+        <p>Gráficos de evolución mensual y distribución por estado, listos para tomar decisiones sin armar un informe a mano.</p>
+        <ul>
+          <li>Exportación a Excel con colores de marca y glosario de estados</li>
+          <li>Datos protegidos contra edición accidental</li>
+          <li>Histórico siempre disponible, sin pedírselo a nadie</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row g-4 align-items-center" id="implementacion">
+      <div class="col-lg-6 order-lg-2">
+        <img src="{% static 'img/serv_cross.webp' %}" alt="Implementación a medida" class="img-fluid rounded shadow-sm">
+      </div>
+      <div class="col-lg-6 order-lg-1">
+        <h2 class="h4 brand-text">Implementación adaptada a tu negocio</h2>
+        <p>La plataforma se configura según el tamaño y la operación de tu empresa, sin migraciones complejas ni meses de puesta en marcha.</p>
+        <ul>
+          <li>Panel de administración para gestionar clientes, productos y planes</li>
+          <li>Entorno de prueba con datos de ejemplo para validar antes de lanzar</li>
+          <li>Soporte directo con el equipo que desarrolla el producto</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h3 class="h5 mb-3">¿Querés implementar Sinergia en tu empresa?</h3>
+    <p class="mb-4">Contanos cómo gestionás los pedidos hoy y te mostramos cómo se adapta la plataforma a tu operación.</p>
+    <a href="{% url 'contacto' %}" class="btn btn-brand px-4">Solicitar una demo</a>
+  </div>
+</section>
+
+{% endblock %}
+

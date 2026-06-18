@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block head %}
+  <!-- Preload de la imagen hero: el browser la descarga antes de procesar el CSS -->
+  <link rel="preload" as="image" href="{% static 'img/principal_logistica.webp' %}">
+{% endblock %}
+
+{% block content %}
+
+<header class="hero hero-min d-flex align-items-center">
+  <div class="container py-5">
+    <h1 class="display-5 fw-bold mb-2">
+      La plataforma que digitaliza la gestión de pedidos de tu logística
+    </h1>
+    <p class="lead mb-4">
+      Paneles en tiempo real, alertas automáticas y reportes profesionales
+      para que tus clientes tengan visibilidad total, sin llamados ni
+      planillas.
+    </p>
+    <div class="d-flex gap-2">
+      <a href="{% url 'servicios' %}" class="btn btn-brand btn-lg px-4"
+        >Conocé la plataforma</a
+      >
+      <a href="{% url 'contacto' %}" class="btn btn-outline-light btn-lg px-4"
+        >Solicitá una demo</a
+      >
+    </div>
+  </div>
+</header>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-md-6">
+        <h2 class="h3 brand-text mb-3">¿Por qué elegir Sinergia?</h2>
+        <ul class="list-unstyled fs-6">
+          <li class="mb-2">✔ Implementación rápida en tu operación</li>
+          <li class="mb-2">✔ Portal con tracking y reportes para cada cliente</li>
+          <li class="mb-2">✔ Paneles y alertas adaptados a tu negocio</li>
+          <li class="mb-2">✔ Tiempos de respuesta y costos operativos reducidos</li>
+        </ul>
+      </div>
+      <div class="col-md-6">
+        <img
+          class="img-fluid rounded shadow-sm"
+          src="{% static 'img/serv_almacen.jpg' %}"
+          loading="lazy"
+          alt="Depósito y operaciones"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5 bg-light">
+  <div class="container">
+    {% comment %}
+    <h3 class="h4 text-center brand-text mb-4">Soluciones destacadas</h3>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="card h-100">
+          <img
+            src="{% static 'img/serv_transporte.jpg' %}"
+            class="card-img-top"
+            alt="Transporte"
+          />
+          <div class="card-body">
+            <h4 class="h6">Transporte</h4>
+            <p class="mb-0">Cobertura federal, seguimiento y SLA claros.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100">
+          <img
+            src="{% static './img/serv_almacen.jpg' %}"
+            class="card-img-top"
+            alt="Almacenamiento"
+          />
+          <div class="card-body">
+            <h4 class="h6">Almacenamiento</h4>
+            <p class="mb-0">Stock, picking, packing y distribución final.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100">
+          <img
+            src="{% static 'img/serv_cross.webp' %}"
+            class="card-img-top"
+            alt="Cross docking"
+          />
+          <div class="card-body">
+            <h4 class="h6">Cross docking</h4>
+            <p class="mb-0">Rotación ágil y costos operativos menores.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card h-100">
+          <img
+            src="{% static 'img/serv_digital.jpg' %}"
+            class="card-img-top"
+            alt="Gestión digital"
+          />
+          <div class="card-body">
+            <h4 class="h6">Gestión digital</h4>
+            <p class="mb-0">Portal con tracking y métricas de desempeño.</p>
+          </div>
+          {% endcomment %}
+          <h3 class="h4 text-center brand-text mb-4">Soluciones destacadas</h3>
+          <div class="row g-4">
+            <!-- Panel de pedidos -->
+            <div class="col-md-3">
+              <div class="card h-100 position-relative">
+                <img
+                  src="{% static 'img/serv_digital.jpg' %}"
+                  class="card-img-top"
+                  loading="lazy"
+                  alt="Panel de pedidos en tiempo real"
+                />
+                <div class="card-body">
+                  <h4 class="h6 mb-1">Panel en tiempo real</h4>
+                  <p class="mb-0">
+                    KPIs, alertas de vencimiento y filtros dinámicos.
+                  </p>
+                  <a
+                    class="stretched-link"
+                    href="{% url 'servicios' %}#panel"
+                    aria-label="Ver panel de pedidos"
+                  ></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Portal de clientes -->
+            <div class="col-md-3">
+              <div class="card h-100 position-relative">
+                <img
+                  src="{% static 'img/serv_transporte.jpg' %}"
+                  class="card-img-top"
+                  loading="lazy"
+                  alt="Portal de autogestión para clientes"
+                />
+                <div class="card-body">
+                  <h4 class="h6 mb-1">Portal para tus clientes</h4>
+                  <p class="mb-0">
+                    Cada cliente consulta sus pedidos sin llamar a tu equipo.
+                  </p>
+                  <a
+                    class="stretched-link"
+                    href="{% url 'servicios' %}#portal-clientes"
+                    aria-label="Ver portal de clientes"
+                  ></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reportes -->
+            <div class="col-md-3">
+              <div class="card h-100 position-relative">
+                <img
+                  src="{% static 'img/serv_almacen.jpg' %}"
+                  class="card-img-top"
+                  loading="lazy"
+                  alt="Reportes y analítica"
+                />
+                <div class="card-body">
+                  <h4 class="h6 mb-1">Reportes y analítica</h4>
+                  <p class="mb-0">Gráficos de evolución y exportación a Excel.</p>
+                  <a
+                    class="stretched-link"
+                    href="{% url 'servicios' %}#reportes"
+                    aria-label="Ver reportes y analítica"
+                  ></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Implementación -->
+            <div class="col-md-3">
+              <div class="card h-100 position-relative">
+                <img
+                  src="{% static 'img/serv_cross.jpg' %}"
+                  class="card-img-top"
+                  loading="lazy"
+                  alt="Implementación adaptada a tu negocio"
+                />
+                <div class="card-body">
+                  <h4 class="h6 mb-1">Implementación a medida</h4>
+                  <p class="mb-0">
+                    Se adapta a tu operación, sin migraciones complejas.
+                  </p>
+                  <a
+                    class="stretched-link"
+                    href="{% url 'servicios' %}#implementacion"
+                    aria-label="Ver implementación"
+                  ></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

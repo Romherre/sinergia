@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<header class="hero hero-min d-flex align-items-center" style="background-image:linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.35)), url('{% static "img/contacto.jpg" %}');">
+  <div class="container py-5">
+    <h1 class="display-6 fw-bold">Hablemos de tus necesidades logísticas</h1>
+    <p class="lead">Respondemos rápido y con propuestas concretas.</p>
+  </div>
+</header>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <h2 class="h5 brand-text">Escribinos</h2>
+
+        {% if enviado %}
+        <div class="alert alert-success d-flex align-items-center gap-2 mt-3" role="alert">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="flex-shrink-0" viewBox="0 0 16 16">
+            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+          </svg>
+          <div>
+            <strong>¡Mensaje enviado!</strong> Nos contactaremos con vos a la brevedad. Gracias por escribirnos.
+          </div>
+        </div>
+        {% else %}
+        <form method="post" class="row g-3">
+          {% csrf_token %}
+          <div class="col-md-6">
+            <label class="form-label">Nombre</label>
+            <input type="text" name="nombre" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Teléfono</label>
+            <input type="text" name="telefono" class="form-control">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Empresa</label>
+            <input type="text" name="empresa" class="form-control">
+          </div>
+          <div class="col-12">
+            <label class="form-label">Mensaje</label>
+            <textarea name="mensaje" class="form-control" rows="5" required></textarea>
+          </div>
+          <div class="col-12">
+            <button class="btn btn-brand px-4">Enviar consulta</button>
+          </div>
+        </form>
+        {% endif %}
+      </div>
+
+      <div class="col-lg-6">
+        <h2 class="h5 brand-text">Datos de contacto</h2>
+        <ul class="list-unstyled">
+          <li class="mb-2">📍 Av. del Transporte 1450, Buenos Aires</li>
+          <li class="mb-2">📞 +54 11 4000-2000</li>
+          <li class="mb-2">📧 contacto@sinergialogistica.com</li>
+          <li class="mb-2">⏰ Lunes a viernes 9 a 18 hs</li>
+        </ul>
+
+      <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3282.900022792396!2d-58.38155908519663!3d-34.60368448045957!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bccab42d5f0f1f%3A0x4b3d7b2a444af9b5!2sBuenos%20Aires%2C%20Argentina!5e0!3m2!1ses!2sar!4v1718300000000"
+      width="600"
+      height="450"
+      style="border:0;"
+      allowfullscreen=""
+      loading="lazy">
+    </iframe>
+</div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

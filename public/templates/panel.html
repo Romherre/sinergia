@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Encabezado del panel -->
+<div class="panel-hero">
+  <div class="container">
+    <h1>
+      {% if cliente_actual %}
+        Panel de {{ cliente_actual.razon_social }}
+      {% else %}
+        Panel de Sinergia
+      {% endif %}
+    </h1>
+    <p>Resumen de pedidos y operaciones</p>
+  </div>
+</div>
+
+<div class="container py-4">
+
+  <!-- ── ALERTA PEDIDOS VENCIDOS ─────────────────────────────────────── -->
+  {% if vencidos > 0 %}
+  <div class="alert alert-danger d-flex align-items-center gap-2 mb-4" role="alert">
+    <span style="font-size:1.3rem;">⚠️</span>
+    <div>
+      <strong>{{ vencidos }} pedido{{ vencidos|pluralize }} vencido{{ vencidos|pluralize }}</strong>
+      — la fecha de compromiso ya pasó y aún no fueron entregados.
+      <a href="?estado=pendiente" class="alert-link ms-1">Ver pendientes</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- ── KPI CARDS ──────────────────────────────────────────────────── -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-6 col-md-3">
+      <div class="card kpi-card border-0 shadow-sm h-100">
+        <div class="card-body py-3 px-3">
+          <div class="kpi-label">Total pedidos</div>
+          <div class="kpi-value ok">{{ total_pedidos }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="card kpi-card border-0 shadow-sm h-100">
+        <div class="card-body py-3 px-3">
+          <div class="kpi-label">Monto total</div>
+          <div class="kpi-value ok">${{ monto_total|floatformat:0 }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="card kpi-card border-0 shadow-sm h-100">
+        <div class="card-body py-3 px-3">
+          <div class="kpi-label">
+            Pendientes
+            <span tabindex="0" data-bs-toggle="tooltip"
+                  title="Incluye pedidos Ingresados (recién registrados) y Pendientes (en proceso). Ambos están en camino."
+                  style="cursor:help;">ⓘ</span>
+          </div>
+          <div class="kpi-value warn">{{ pendientes }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="card kpi-card border-0 shadow-sm h-100">
+        <div class="card-body py-3 px-3">
+          <div class="kpi-label">Entregados</div>
+          <div class="kpi-value ok">{{ entregados }}</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── FILTROS ─────────────────────────────────────────────────────── -->
+  <form method="get" class="mb-3 d-flex flex-wrap gap-2 align-items-end">
+    <div>
+      <label class="form-label mb-1 small">Estado</label>
+      <select name="estado" class="form-select form-select-sm" style="max-width:200px">
+        <option value="">Todos los estados</option>
+        {% for code, label in estados %}
+          <option value="{{ code }}" {% if estado_actual == code %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <label class="form-label mb-1 small">Mes</label>
+      <select name="mes" class="form-select form-select-sm" style="max-width:150px">
+        <option value="">Todos</option>
+        {% for m, label in meses %}
+          <option value="{{ m }}" {% if mes_actual == m|stringformat:"i" %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button class="btn btn-sm btn-success">Filtrar</button>
+
+    {% if estado_actual or mes_actual %}
+      <a href="{% url 'panel' %}" class="btn btn-sm btn-outline-secondary">Quitar filtro</a>
+    {% endif %}
+
+    <!-- Botón exportar Excel -->
+    <a href="{% url 'exportar_csv' %}{% if estado_actual or mes_actual %}?estado={{ estado_actual }}&mes={{ mes_actual }}{% endif %}"
+       class="btn btn-sm btn-outline-success ms-auto">
+      ⬇ Exportar Excel
+    </a>
+  </form>
+
+  <!-- ── TABLA DE PEDIDOS ───────────────────────────────────────────── -->
+  {% if pedidos %}
+  <div class="table-responsive mb-2">
+    <table class="table table-sm table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Código</th>
+          <th>Producto</th>
+          <th>Plan</th>
+          <th>Estado</th>
+          <th>Compromiso</th>
+          <th class="text-end">
+            Precio unit.
+            <span tabindex="0" data-bs-toggle="tooltip"
+                  title="Precio por unidad individual del producto al momento del pedido."
+                  style="cursor:help;">ⓘ</span>
+          </th>
+          <th class="text-center">
+            Ud. x bulto
+            <span tabindex="0" data-bs-toggle="tooltip"
+                  title="Cantidad de unidades que contiene cada bulto o caja. Ejemplo: 1 bulto de camisetas = 12 unidades."
+                  style="cursor:help;">ⓘ</span>
+          </th>
+          <th class="text-center">
+            Cant. (ud.)
+            <span tabindex="0" data-bs-toggle="tooltip"
+                  title="Total de unidades que recibís, ya calculado. Si pediste bultos, este número es bultos x unidades por bulto."
+                  style="cursor:help;">ⓘ</span>
+          </th>
+          <th class="text-end">
+            Total
+            <span tabindex="0" data-bs-toggle="tooltip"
+                  title="Precio unitario x cantidad total de unidades. Ej: $8.500 x 20 unidades = $170.000."
+                  style="cursor:help;">ⓘ</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in pedidos %}
+        <tr {% if p.fecha_compromiso and p.fecha_compromiso < today and p.estado != "entregado" and p.estado != "cancelado" %}class="table-danger"{% endif %}>
+          <td class="fw-semibold">{{ p.codigo }}</td>
+          <td>{{ p.producto.nombre }}</td>
+          <td>{{ p.plan }}</td>
+          <td>
+            {% if p.estado == "ingresado" %}
+              <span class="badge text-bg-secondary">Ingresado</span>
+            {% elif p.estado == "pendiente" %}
+              <span class="badge text-bg-warning text-dark">Pendiente</span>
+            {% elif p.estado == "reprogramado" %}
+              <span class="badge text-bg-info text-dark">Reprogramado</span>
+            {% elif p.estado == "cancelado" %}
+              <span class="badge text-bg-dark">Cancelado</span>
+            {% elif p.estado == "entregado" %}
+              <span class="badge text-bg-success">Entregado</span>
+            {% else %}
+              {{ p.estado }}
+            {% endif %}
+          </td>
+          <td>{{ p.fecha_compromiso|date:"d/m/Y" }}</td>
+          <td class="text-end">${{ p.precio_unitario_snapshot|floatformat:2 }}</td>
+          <td class="text-center">{{ p.producto.unidades_por_bulto }}</td>
+          <td class="text-center">{{ p.cantidad_total_unidades }}</td>
+          <td class="text-end fw-semibold">${{ p.monto_total|floatformat:2 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="text-muted small">Total: <strong>{{ total_pedidos }}</strong> pedido{{ total_pedidos|pluralize }}</p>
+  {% else %}
+    <div class="alert alert-info">Aún no hay pedidos para mostrar.</div>
+  {% endif %}
+
+  <!-- ── GRÁFICOS ───────────────────────────────────────────────────── -->
+  <hr class="my-4">
+  <div class="row g-4">
+
+    <!-- Línea: pedidos por mes -->
+    <div class="col-md-8">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title text-muted mb-3">Pedidos por mes — {{ today.year }}</h6>
+          <canvas id="pedidosChart" height="110"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Donut: distribución por estado -->
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <h6 class="card-title text-muted mb-3">Distribución por estado</h6>
+          <canvas id="donutChart" height="180"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  // Tooltips Bootstrap (Bootstrap ya está cargado en este bloque)
+  document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+    new bootstrap.Tooltip(el)
+  });
+
+  // Gráfico de línea
+  const lineLabels = {{ chart_labels_json|safe }};
+  const lineData   = {{ chart_data_json|safe }};
+
+  new Chart(document.getElementById('pedidosChart'), {
+    type: 'line',
+    data: {
+      labels: lineLabels,
+      datasets: [{
+        label: 'Pedidos',
+        data: lineData,
+        tension: 0.3,
+        fill: true,
+        borderColor: '#0b6b5f',
+        backgroundColor: 'rgba(11, 107, 95, 0.08)',
+        pointBackgroundColor: '#0b6b5f',
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+    }
+  });
+
+  // Gráfico donut
+  const donutLabels = {{ donut_labels_json|safe }};
+  const donutData   = {{ donut_data_json|safe }};
+  const donutColors = {{ donut_colores_json|safe }};
+
+  new Chart(document.getElementById('donutChart'), {
+    type: 'doughnut',
+    data: {
+      labels: donutLabels,
+      datasets: [{
+        data: donutData,
+        backgroundColor: donutColors,
+        borderWidth: 2,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11 } } }
+      },
+      cutout: '60%',
+    }
+  });
+</script>
+{% endblock %}

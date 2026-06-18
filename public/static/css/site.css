@@ -1,0 +1,121 @@
+
+:root{
+    --brand: #0b6b5f;
+    --brand-ink: #0a3b36;
+    --ink: #0f1f1f;
+}
+
+
+
+body {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.2px;
+}
+
+.brand-text { color: var(--brand); }
+/* 
+.brand-text { color: var(--brand); } */
+
+h1, h2, h3, h4 {
+    font-weight: 600;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.btn {
+    font-weight: 500;
+}
+
+
+/* Botón principal que usás en el hero */
+.btn-brand {
+    background-color: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+.btn-brand:hover { filter: brightness(0.92); }
+
+/* HERO: acá va tu imagen grande */
+.hero{
+    background:
+    linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.35)),
+    url("/static/img/principal_logistica.webp") center/cover no-repeat;
+    color: #fff;
+}
+.hero.hero-min { min-height: 360px; }
+
+/* ── Botón WhatsApp flotante ── */
+.wa-float {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 56px;
+    height: 56px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    transition: transform .2s ease, box-shadow .2s ease;
+    z-index: 1050;
+}
+.wa-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 18px rgba(0,0,0,.3);
+}
+
+/* ── Panel de cliente ── */
+.panel-hero {
+    background: linear-gradient(135deg, #0f5132 0%, #0b6b5f 100%);
+    color: #fff;
+    padding: 2rem 0 1.6rem;
+}
+.panel-hero h1 { font-size: 1.4rem; font-weight: 700; margin-bottom: .2rem; }
+.panel-hero p  { font-size: .9rem; opacity: .8; margin: 0; }
+
+.kpi-card {
+    border-left: 4px solid var(--brand) !important;
+    border-radius: .5rem;
+}
+.kpi-card .kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--brand);
+    line-height: 1.1;
+}
+.kpi-card .kpi-value.warn  { color: #b45309; }
+.kpi-card .kpi-value.ok    { color: var(--brand); }
+.kpi-card .kpi-label {
+    font-size: .78rem;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+
+/* Imágenes de cards más prolijas */
+.card-img-top{
+    height: 160px;
+    object-fit: cover;
+}
+
+.card-img-top {
+    transition: transform 0.4s ease, filter 0.3s ease;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.08);        /* agranda un poco */
+  filter: brightness(1.05);      /* ilumina levemente */
+}
+
+.img-fluid.shadow-sm {
+    transition: all 0.5s ease;
+}
+
+.img-fluid.shadow-sm:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
