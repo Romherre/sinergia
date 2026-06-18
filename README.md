@@ -21,7 +21,7 @@ Muchas empresas logísticas de pequeño y mediano tamaño no tienen herramienta 
 
 ## 🎬 Demo
 
-> *(GIF / video del flujo: Home → Servicios → Login → Panel con KPIs, alertas, filtros y gráficos)*
+> https://sinergia-xhec.onrender.com/
 
 ## ✨ Funcionalidades principales
 
